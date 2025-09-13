@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Midjourney Animation</title>
+  <meta name="description" content="An independent research lab…"/>
+
+  <!-- favicon, чтобы браузер не ругался на 404 -->
+  <link rel="icon" href="/favicon.ico"/>
+
+  <link rel="stylesheet" href="style.css"/>
+
+  <!-- Эмуляция window.process и window.global (keep if needed for globals) -->
+  <script>
+    window.process = { env: {} };
+    window.global = globalThis;
+  </script>
+
+  <!-- Remove or comment out the fetch intercept if it's causing issues -->
+  <!--
+  <script>
+    const _fetch = window.fetch.bind(window);
+    window.fetch = (input, init) => {
+      if (typeof input === 'string' && input.endsWith('/api/get-user-country')) {
+        return Promise.resolve(
+          new Response(
+            JSON.stringify({ country: 'US' }),
+            { status: 200, headers: { 'Content-Type': 'application/json' } }
+          )
+        );
+      }
+      return _fetch(input, init);
+    };
+  </script>
+  -->
+</head>
+<body>
+  <!-- Add canvas for animation -->
+  <canvas id="animation-canvas" style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: #061434;"></canvas>
+
+  <!-- Remove initialProps and root div (no React needed) -->
+  <!-- <script id="initialProps" type="application/json">{"initialAuthUser":null,"urlFromInitialServerRequest":"/home"}</script> -->
+  <!-- <div id="root" class="root-container"></div> -->
+
+  <!-- Your JS file -->
+  <script type="module" src="animation.js"></script>
+</body>
+</html>
